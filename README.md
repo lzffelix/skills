@@ -18,7 +18,7 @@ skills/
     └── references/     # optional: extra documents the skill loads on demand
 ```
 
-Python helpers use `uv` and live inside the skill's own folder as a self-contained project (`pyproject.toml`, `uv.lock`, `.python-version`).
+Python helpers use `uv` and live inside the skill's own folder as a self-contained project (`pyproject.toml`, `uv.lock`, `.python-version`). Guide-only skills that call standalone packages (such as `prompt-guard` via `uvx`) have no local Python project.
 
 ## Install
 
@@ -58,14 +58,14 @@ As a Claude Code plugin marketplace:
 
 | Skill | Description | Status |
 | --- | --- | --- |
-| [`prompt-guard`](skills/prompt-guard) | Pre-ingestion prompt-injection scans for untrusted PDF, HTML, DOCX, PPTX, XLSX, SVG, Markdown and image files, with an optional pre-tool-use hook | Available |
+| [`prompt-guard`](skills/prompt-guard) | Usage guide for the standalone [`prompt-guard`](https://github.com/lizhuofei-felix/prompt-guard) scanner (`v0.4.0`): pre-ingestion prompt-injection scans for untrusted PDF, HTML, DOCX, PPTX, XLSX, SVG, Markdown and image files | Available |
 | [`tencent-dnspod`](skills/tencent-dnspod) | Manage DNS records on Tencent Cloud DNSPod with tccli. List before writing, and ask before a create, change, or delete | Available |
 | [`cloudflare-dns`](skills/cloudflare-dns) | Manage DNS records on Cloudflare with flarectl. List before writing, and ask before a create, change, or delete | Available |
 | [`secret-scan`](skills/secret-scan) | Scan a git repository with gitleaks (history, uncommitted changes, and new files) and an optional local values file | Available |
 
 DNS changes go to the provider only after you agree to the exact record. `secret-scan` stays on this machine unless you pass a values file you created yourself.
 
-The `prompt-guard` hook skips text files under the directories listed in the `PROMPT_GUARD_TRUSTED_DIRS` environment variable (paths separated by `os.pathsep`, empty by default). See [its README](skills/prompt-guard/README.md).
+The `prompt-guard` scanner and tool-call hook live in [lizhuofei-felix/prompt-guard](https://github.com/lizhuofei-felix/prompt-guard). See [its README](https://github.com/lizhuofei-felix/prompt-guard#the-hook) for hook setup and `PROMPT_GUARD_TRUSTED_DIRS` (paths separated by `os.pathsep`, empty by default, used by the hook to skip text files under trusted directories).
 
 ## Safety
 
@@ -73,7 +73,7 @@ A skill is a set of instructions plus, often, scripts that your agent will run. 
 
 ## Security
 
-To report a way around a scanner or a parser crash, see [SECURITY.md](SECURITY.md).
+To report a vulnerability in a skill or script in this repository, see [SECURITY.md](SECURITY.md).
 
 ## License
 

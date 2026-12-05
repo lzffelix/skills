@@ -25,7 +25,6 @@ jobs:
           enable-cache: false
 
       - name: Run naming test
-        working-directory: skills/prompt-guard
         run: uv run --frozen pytest tests/test_naming.py
 
   test:
@@ -34,11 +33,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # cloudflare-dns and tencent-dnspod have no tests.
-        # The naming test lives in prompt-guard and runs once in the naming job.
+        # cloudflare-dns, prompt-guard, and tencent-dnspod have no local tests.
+        # The naming test lives at the repository root and runs in the naming job.
         include:
-          - skill: prompt-guard
-            pytest_args: --ignore=tests/test_naming.py
           - skill: secret-scan
             pytest_args: ""
     steps:
