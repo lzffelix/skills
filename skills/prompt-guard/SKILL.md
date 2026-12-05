@@ -36,7 +36,7 @@ Useful flags:
 
 - **`HIGH`:** Concealed text with an injection phrase or prose (hidden, white, tiny, transparent, off-page, or hidden-layer/element text; comments, metadata, alt text, invisible/BiDi/Tag characters, or encoded payloads with an injection phrase), or an unscannable file (`scan_error`, e.g., damaged, encrypted, or over resource limits).
 - **`MEDIUM`:** Weaker concealment signals without injection phrasing, such as a short hidden token, embedded file, hidden sheet/layer, unusually long prose metadata/alt/meta attributes, or up to 10 `U+200B` spaces per unit without AI-instruction patterns.
-- **`SUSPECT`:** Injection-like sentence in visible text (appears in `--sanitize` output).
+- **`SUSPECT`:** Injection-like sentence in text the reader can see (`--sanitize` replaces such lines with a placeholder).
 - **`LOW`:** Benign comment (`>= 20` chars) without injection phrasing, script-toggled HTML UI panel/control, single-character benign hidden Word run, boundary `U+FEFF` BOM, or long non-prose OOXML metadata; reported but ignored by `--strict` and the hook.
 
 ## Handling findings and images
