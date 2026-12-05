@@ -5,13 +5,14 @@ from pathlib import Path
 
 
 def test_skill_names_match_repository_convention():
-    repo = Path(__file__).resolve().parents[3]
+    repo = Path(__file__).resolve().parents[1]
     marketplace = repo / ".claude-plugin" / "marketplace.json"
     plugins = json.loads(marketplace.read_text(encoding="utf-8"))["plugins"]
 
-    for skill in sorted((repo / "skills").iterdir()):
-        if not skill.is_dir():
-            continue
+    skills = sorted(p for p in (repo / "skills").iterdir() if p.is_dir())
+    assert skills, "skills/ must contain at least one skill"
+
+    for skill in skills:
         name = skill.name
         assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+){1,2}", name), f"Invalid skill name: {name}"
         assert not name.startswith(("claude-", "agent-")), f"Reserved prefix in skill name: {name}"

@@ -25,7 +25,7 @@ This repo holds open-source agent skills. `AGENTS.md` is the source of truth; `C
 ## Naming
 
 - Use two or three words in lowercase kebab-case for skill names, with ASCII letters, digits, and hyphens only. Use `[thing]-[function]` (e.g. `prompt-guard`) or `[service]-[function]` (e.g. `cloudflare-dns`). Omit vendor or tool prefixes such as `claude-` and `agent-`, and omit version numbers.
-- Use the same skill name for the folder, the `name` in `SKILL.md` front matter, the `README.md` H1, the `pyproject.toml` project `name` if present, and the marketplace plugin `name`.
+- Use the same skill name for the folder, the `name` in `SKILL.md` front matter, the `README.md` H1, the `pyproject.toml` project `name` when the skill has a local Python project, and the marketplace plugin `name`. Guide-only skills that call an external package (such as `prompt-guard`) omit `pyproject.toml`.
 - Write the `SKILL.md` H1 as a human-readable title in sentence case. Preserve the official casing of product names.
 - Never rename a published skill. Add a new skill and deprecate the old one in its `README.md`.
 - Use `snake_case.py` for Python files, lowercase hyphen-separated names for shell scripts, and `test_<topic>.py` for tests.
@@ -35,5 +35,5 @@ This repo holds open-source agent skills. `AGENTS.md` is the source of truth; `C
 ## Python
 
 - `uv` only. No conda, no system Python, no `pip install`, no `requirements.txt`.
-- A skill's Python tool is a self-contained uv project inside the skill folder: `pyproject.toml`, `uv.lock`, `.python-version` (committed), `.venv/` (git-ignored). Run it with `uv run --project <dir> --frozen python ...`.
+- A skill's Python tool is a self-contained uv project inside the skill folder: `pyproject.toml`, `uv.lock`, `.python-version` (committed), `.venv/` (git-ignored). Run it with `uv run --project <dir> --frozen python ...`. Repository-wide checks (such as `tests/test_naming.py`) use the root `uv` project.
 - Use a uv-managed interpreter (`--managed-python`).

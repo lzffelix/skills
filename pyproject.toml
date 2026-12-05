@@ -1,0 +1,17 @@
+[project]
+name = "skills"
+version = "0.1.0"
+description = "Repository checks for open-source agent skills."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
