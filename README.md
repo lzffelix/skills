@@ -1,6 +1,6 @@
 # skills
 
-[![CI](https://github.com/lizhuofei-felix/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/lizhuofei-felix/skills/actions/workflows/ci.yml)
+[![CI](https://github.com/lzffelix/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/lzffelix/skills/actions/workflows/ci.yml)
 
 A collection of open-source agent skills for coding agents such as Claude Code, Codex, Cursor and Antigravity. Each skill is a self-contained folder with a `SKILL.md` that tells the agent when and how to use it.
 
@@ -26,13 +26,13 @@ With the open [skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
 # Choose skills and agents interactively
-npx skills add lizhuofei-felix/skills
+npx skills add lzffelix/skills
 
 # List the skills in this repo without installing
-npx skills add lizhuofei-felix/skills --list
+npx skills add lzffelix/skills --list
 
 # Install one skill for one agent, user-wide
-npx skills add lizhuofei-felix/skills --skill <skill-name> -a claude-code -g
+npx skills add lzffelix/skills --skill <skill-name> -a claude-code -g
 ```
 
 Or copy a skill's folder into the skills directory of your tool. For Claude Code:
@@ -50,7 +50,7 @@ Other tools (Codex, Cursor, Antigravity) use their own skills directory; check t
 As a Claude Code plugin marketplace:
 
 ```
-/plugin marketplace add lizhuofei-felix/skills
+/plugin marketplace add lzffelix/skills
 /plugin install prompt-guard@skills
 ```
 
@@ -58,14 +58,14 @@ As a Claude Code plugin marketplace:
 
 | Skill | Description | Status |
 | --- | --- | --- |
-| [`prompt-guard`](skills/prompt-guard) | Usage guide for the standalone [`prompt-guard`](https://github.com/lizhuofei-felix/prompt-guard) scanner (`v0.4.0`): pre-ingestion prompt-injection scans for untrusted PDF, HTML, DOCX, PPTX, XLSX, SVG, Markdown and image files | Available |
+| [`prompt-guard`](skills/prompt-guard) | Usage guide for the standalone [`prompt-guard`](https://github.com/lzffelix/prompt-guard) scanner (`v0.4.1`): pre-ingestion prompt-injection scans for untrusted PDF, HTML, DOCX, PPTX, XLSX, SVG, Markdown and image files | Available |
 | [`tencent-dnspod`](skills/tencent-dnspod) | Manage DNS records on Tencent Cloud DNSPod with tccli. List before writing, and ask before a create, change, or delete | Available |
 | [`cloudflare-dns`](skills/cloudflare-dns) | Manage DNS records on Cloudflare with flarectl. List before writing, and ask before a create, change, or delete | Available |
 | [`secret-scan`](skills/secret-scan) | Scan a git repository with gitleaks (history, uncommitted changes, and new files) and an optional local values file | Available |
 
 DNS changes go to the provider only after you agree to the exact record. `secret-scan` stays on this machine unless you pass a values file you created yourself.
 
-The `prompt-guard` scanner and tool-call hook live in [lizhuofei-felix/prompt-guard](https://github.com/lizhuofei-felix/prompt-guard). See [its README](https://github.com/lizhuofei-felix/prompt-guard#the-hook) for hook setup and `PROMPT_GUARD_TRUSTED_DIRS` (paths separated by `os.pathsep`, empty by default, used by the hook to skip text files under trusted directories).
+The `prompt-guard` scanner and tool-call hook live in [lzffelix/prompt-guard](https://github.com/lzffelix/prompt-guard). See [its README](https://github.com/lzffelix/prompt-guard#the-hook) for hook setup and `PROMPT_GUARD_TRUSTED_DIRS` (paths separated by `os.pathsep`, empty by default, used by the hook to skip text files under trusted directories).
 
 ## Safety
 
