@@ -1,10 +1,10 @@
 # prompt-guard
 
-Usage-guide skill for the standalone [`prompt-guard`](https://github.com/lzffelix/prompt-guard) scanner and tool-call hook (`v0.4.1`). See [SKILL.md](SKILL.md) for agent instructions, flags, and severity handling.
+Usage-guide skill for the standalone [`prompt-guard`](https://github.com/lzffelix/prompt-guard) scanner and tool-call hook (`v0.4.2`). See [SKILL.md](SKILL.md) for agent instructions, flags, and severity handling.
 
 - **Source & docs:** [lzffelix/prompt-guard](https://github.com/lzffelix/prompt-guard) ([install](https://github.com/lzffelix/prompt-guard#install), [tool-call hook](https://github.com/lzffelix/prompt-guard#the-hook))
 - **License:** MIT, see [LICENSE](LICENSE).
-- **Network:** `prompt-guard scan` makes no network calls; `uvx` contacts GitHub and PyPI to fetch the pinned release into uv's cache. Optional `snyk-agent-scan` calls Snyk's hosted service.
+- **Network:** `prompt-guard scan` makes no network calls; `uvx` contacts PyPI (`pypi.org` and `files.pythonhosted.org`) to fetch the pinned release into uv's cache. Optional `snyk-agent-scan` calls Snyk's hosted service.
 - **Files:** `prompt-guard scan` reads only the specified paths and writes no repository files.
 
 ## Install

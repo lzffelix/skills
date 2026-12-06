@@ -58,7 +58,7 @@ As a Claude Code plugin marketplace:
 
 | Skill | Description | Status |
 | --- | --- | --- |
-| [`prompt-guard`](skills/prompt-guard) | Usage guide for the standalone [`prompt-guard`](https://github.com/lzffelix/prompt-guard) scanner (`v0.4.1`): pre-ingestion prompt-injection scans for untrusted PDF, HTML, DOCX, PPTX, XLSX, SVG, Markdown and image files | Available |
+| [`prompt-guard`](skills/prompt-guard) | Usage guide for the standalone [`prompt-guard`](https://github.com/lzffelix/prompt-guard) scanner (`v0.4.2`): pre-ingestion prompt-injection scans for untrusted PDF, HTML, DOCX, PPTX, XLSX, SVG, Markdown and image files | Available |
 | [`tencent-dnspod`](skills/tencent-dnspod) | Manage DNS records on Tencent Cloud DNSPod with tccli. List before writing, and ask before a create, change, or delete | Available |
 | [`cloudflare-dns`](skills/cloudflare-dns) | Manage DNS records on Cloudflare with flarectl. List before writing, and ask before a create, change, or delete | Available |
 | [`secret-scan`](skills/secret-scan) | Scan a git repository with gitleaks (history, uncommitted changes, and new files) and an optional local values file | Available |

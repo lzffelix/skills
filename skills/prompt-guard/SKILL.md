@@ -12,7 +12,7 @@ disable-model-invocation: false
 
 # Prompt guard
 
-Deterministic boundary checks against indirect prompt injection using the standalone [prompt-guard](https://github.com/lzffelix/prompt-guard) package (`v0.4.1`), plus optional MCP server auditing via third-party `snyk-agent-scan`.
+Deterministic boundary checks against indirect prompt injection using the standalone [prompt-guard](https://github.com/lzffelix/prompt-guard) package (`v0.4.2`), plus optional MCP server auditing via third-party `snyk-agent-scan`.
 
 It scans PDF, DOCX, PPTX, XLSX, HTML, SVG, image (PNG, JPEG, WebP, GIF, TIFF), Markdown, and plain-text files (`.txt`, `.csv`, `.tex`, `.json`, `.yaml`, `.xml`, `.rtf`, `.eml`) for concealed text, invisible or encoded payloads, metadata/comment injections, and visible instruction-like sentences.
 
@@ -21,7 +21,7 @@ It scans PDF, DOCX, PPTX, XLSX, HTML, SVG, image (PNG, JPEG, WebP, GIF, TIFF), M
 Run the scanner on an untrusted file or directory before reading it:
 
 ```bash
-uvx --from 'git+https://github.com/lzffelix/prompt-guard.git@v0.4.1' \
+uvx --from 'prompt-guard-scanner==0.4.2' \
   prompt-guard scan "<path>"
 ```
 
@@ -46,7 +46,7 @@ Useful flags:
 - Read flagged documents safely with:
 
 ```bash
-uvx --from 'git+https://github.com/lzffelix/prompt-guard.git@v0.4.1' \
+uvx --from 'prompt-guard-scanner==0.4.2' \
   prompt-guard scan --sanitize "<path>"
 ```
 
@@ -66,6 +66,6 @@ uvx snyk-agent-scan@0.7.2 inspect <path-to-mcp-config>
 
 ## Commands, network, and files
 
-- **Commands:** `uvx --from 'git+https://github.com/lzffelix/prompt-guard.git@v0.4.1' prompt-guard scan ...` and optionally `uvx snyk-agent-scan@0.7.2`.
-- **Network:** `prompt-guard scan` makes no network calls. `uvx` contacts `github.com`, `pypi.org`, and `files.pythonhosted.org` to fetch the pinned package into uv's cache. `snyk-agent-scan` calls Snyk's hosted service and configured MCP servers.
+- **Commands:** `uvx --from 'prompt-guard-scanner==0.4.2' prompt-guard scan ...` and optionally `uvx snyk-agent-scan@0.7.2`.
+- **Network:** `prompt-guard scan` makes no network calls. `uvx` contacts `pypi.org` and `files.pythonhosted.org` to fetch the pinned package into uv's cache. `snyk-agent-scan` calls Snyk's hosted service and configured MCP servers.
 - **Files:** `prompt-guard scan` reads only the specified paths, prints output to stdout/stderr, and writes no repository files. See [lzffelix/prompt-guard](https://github.com/lzffelix/prompt-guard) for full format coverage and limitations.
